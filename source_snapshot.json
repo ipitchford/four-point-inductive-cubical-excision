@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "checkedAt": "2026-08-30",
+  "sources": [
+    {
+      "id": "AIM-TOPOLOGY-0102",
+      "url": "http://aimpl.org/combhomotop/4/",
+      "revision": "8-844c34070b08de2efa6d4678b5765d21",
+      "statement": "Is the Excision Axiom true for cubical homology of Čech closure spaces with respect to interior covers?"
+    },
+    {
+      "id": "BM21",
+      "title": "Eilenberg--Steenrod homology and cohomology theories for Čech's closure spaces",
+      "url": "https://arxiv.org/abs/2112.13421v1",
+      "version": "v1",
+      "doi": "10.48550/arXiv.2112.13421",
+      "downloadedPdfSha256": "a9ec9849210d3a6252bb9bb4d416c2354672396288f7ab24142e751b7df75498"
+    },
+    {
+      "id": "BM24",
+      "title": "Homotopy, homology, and persistent homology using closure spaces",
+      "url": "https://doi.org/10.1007/s41468-024-00183-8",
+      "doi": "10.1007/s41468-024-00183-8"
+    },
+    {
+      "id": "UnsolvedMath-v1.6-problems",
+      "url": "https://huggingface.co/datasets/ulamai/UnsolvedMath",
+      "sha256": "0a11e1b86385b6095f001803e2bb9d176b3498da0932d7af3700e1132ef153ac"
+    },
+    {
+      "id": "UnsolvedMath-v1.6-research-results",
+      "url": "https://huggingface.co/datasets/ulamai/UnsolvedMath",
+      "sha256": "8da848d31c20eb4eecaa07702eced4724aa4a89f877c2a0774d9f3138389aa6b"
+    }
+  ]
+}

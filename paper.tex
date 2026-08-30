@@ -1,0 +1,527 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A four-point failure of (J_+, boxdot)-cubical excision},
+  pdfauthor={Anonymous},
+  pdfsubject={Unrefereed algebraic-topology candidate},
+  pdfkeywords={Čech closure space, cubical homology, excision, inductive product, counterexample}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\boxprod}{\mathbin{\boxdot}}
+\newcommand{\cH}{H^{(J_+,\boxprod)}}
+
+\title{A four-point failure of $(J_+,\boxprod)$-cubical excision}
+\author{Anonymous}
+\date{30 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small Candidate version DOI:
+\href{https://doi.org/10.5281/zenodo.22171896}{10.5281/zenodo.22171896}
+\end{center}
+
+\begin{abstract}
+Bubenik and Mili\'cevi\'c defined six cubical singular homology theories for
+\v{C}ech closure spaces by choosing one of three interval objects and either
+the categorical or inductive product.  They proved interior-cover excision for
+the three categorical-product theories and left the inductive-product cases
+open.  We give a counterexample for the directed interval $J_+$ with the
+inductive product.  Let $X=J_+\boxprod J_+$ and put
+\[
+ A=\{10,01,11\},\qquad B=\{00,10,01\}.
+\]
+These sets form an interior cover.  With integral coefficients, if $L=A\cap
+B$, then exact relative-chain calculations give
+\[
+ \cH_1(B,L)\cong\mathbb Z,
+ \qquad
+ \cH_1(X,A)=0.
+\]
+The source generator is the difference of the two coordinate edges from
+$00$; an integer cocycle proves that it has infinite order.  Its image is the
+relative boundary of the identity square.  Thus the excision map is the zero
+map $\mathbb Z\to0$ and is not injective.  Dependency-free Python and
+JavaScript implementations reconstruct the finite closure spaces and check
+the normalized relative chain complexes.  The result does not address the
+$J_1$ or ordinary-interval inductive theories, nor any restriction to
+symmetric graph closures.
+\end{abstract}
+
+\noindent\textbf{Status.}
+This is an anonymous, AI-assisted, unrefereed candidate.  Producer-side exact
+replay and semantic mutation controls pass.  Independent reproduction,
+proof-assistant formalisation, external specialist review, editorial peer
+review, and historical priority have not been established.
+
+\section{Introduction}
+
+A \v{C}ech closure space is a set equipped with an extensive, finitely
+additive closure operator, without the idempotence requirement imposed in a
+topological space.  The category includes topological spaces, directed and
+undirected graph closures, and metric examples.  Bubenik and
+Mili\'cevi\'c use three interval objects $I,J_1,J_+$ and two products, the
+categorical product $\times$ and the inductive product $\boxprod$, to define
+six cubical singular homology theories \cite{BM21,BM24}.
+
+For all three categorical-product theories, interior-cover excision follows
+from a small-chain argument.  In the inductive-product cases the analogous
+argument is unavailable.  In particular, Bubenik and Mili\'cevi\'c exhibit a
+four-set interior cover of $J_+\boxprod J_+$ for which the identity square is
+not contained in any one cover member, and state that the small-chain question
+remains open \cite[Remark~5.8 and Example~5.9]{BM21}.  AIMPL Problem 4.2 asks
+whether cubical homology of closure spaces satisfies excision for interior
+covers \cite{AIMPL}.
+
+Failure of the equality between all chains and cover-small chains is not by
+itself a counterexample to excision.  The present note tests the actual
+two-set relative map.  More precisely, our $A$ is the three-point member
+$D=\{01,11,10\}$ of Bubenik and Mili\'cevi\'c's Example~5.9, while our $B$ is
+the union of that example's three lower members
+$\{00\}\cup\{00,10\}\cup\{00,01\}$.  This coarsening makes the difference of
+the front coordinate edges survive in the source relative homology while the
+identity square fills it in the target.
+
+\section{Definitions and conventions}
+
+\begin{definition}
+A \emph{closure space} is a pair $(Y,c)$ where
+$c:\mathcal P(Y)\to\mathcal P(Y)$ satisfies
+\[
+ c(\varnothing)=\varnothing,\qquad
+ S\subseteq c(S),\qquad
+ c(S\cup T)=c(S)\cup c(T).
+\]
+Its interior operator is $i(S)=Y\setminus c(Y\setminus S)$.  A family
+$\mathcal U$ is an \emph{interior cover} if
+$Y=\bigcup_{U\in\mathcal U}i(U)$.
+\end{definition}
+
+A map $f:(Y,c)\to(Z,d)$ is continuous when
+$f(c(S))\subseteq d(f(S))$ for every $S\subseteq Y$.  On a finite closure
+space, singleton closures determine $c$, and the smallest neighbourhood of
+$y$ is
+\[
+ N(y)=\{z\in Y:y\in c(\{z\})\}.
+\]
+For closure spaces $Y,Z$, a canonical smallest neighbourhood in the inductive
+product is
+\[
+ N_{Y\boxprod Z}(y,z)
+ =\bigl(\{y\}\times N_Z(z)\bigr)
+  \cup\bigl(N_Y(y)\times\{z\}\bigr).
+\tag{2.1}\label{eq:box-neighbourhood}
+\]
+This is the finite form of the source definition \cite[Definition~2.26]{BM21}.
+
+The directed interval $J_+=\{0,1\}$ has
+\[
+ c_+(\{0\})=\{0,1\},\qquad c_+(\{1\})=\{1\}.
+\tag{2.2}
+\]
+Thus $N(0)=\{0\}$ and $N(1)=\{0,1\}$.
+
+For the rest of the paper, cubical chains mean the normalized
+$(J_+,\boxprod)$ singular cubical chains of \cite[Definition~3.41]{BM21}.  A
+singular $n$-cube in $Y$ is a continuous map
+$\sigma:J_+^{\boxprod n}\to Y$.  Cubes independent of a coordinate are
+degenerate and are quotiented out.  With $A_i\sigma$ and $B_i\sigma$ denoting
+the faces obtained by fixing coordinate $i$ to $0$ and $1$, respectively, the
+boundary convention is
+\[
+ \partial\sigma=\sum_{i=1}^n(-1)^i(A_i\sigma-B_i\sigma).
+\tag{2.3}\label{eq:cubical-boundary}
+\]
+For $D\subseteq Y$, the relative complex is
+$C_*(Y,D)=C_*(Y)/C_*(D)$.
+
+The interior-cover excision axiom would require every inclusion
+\[
+ (B,A\cap B)\longrightarrow(X,A),
+ \qquad X=i(A)\cup i(B),
+\tag{2.4}
+\]
+to induce isomorphisms in homology.
+
+\section{The four-point interior cover}
+
+Let $X=J_+\boxprod J_+$ and label its points by binary strings.  Formula
+\eqref{eq:box-neighbourhood} gives the following smallest neighbourhoods.
+
+\begin{table}[ht]
+\centering
+\caption{Smallest neighbourhoods in $J_+\boxprod J_+$.}
+\label{tab:neighbourhoods}
+\begin{tabular}{cc}
+\toprule
+$x$ & $N(x)$\\
+\midrule
+$00$ & $\{00\}$\\
+$10$ & $\{00,10\}$\\
+$01$ & $\{00,01\}$\\
+$11$ & $\{10,01,11\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Equivalently, the singleton closures are as follows.  This companion table
+makes the directed, non-idempotent structure explicit.
+
+\begin{table}[ht]
+\centering
+\caption{Singleton closures in $J_+\boxprod J_+$.}
+\label{tab:closures}
+\begin{tabular}{cc}
+\toprule
+$x$ & $c(\{x\})$\\
+\midrule
+$00$ & $\{00,10,01\}$\\
+$10$ & $\{10,11\}$\\
+$01$ & $\{01,11\}$\\
+$11$ & $\{11\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Set
+\[
+ A=\{10,01,11\},\qquad
+ B=\{00,10,01\},\qquad
+ L=A\cap B=\{10,01\}.
+\tag{3.1}\label{eq:cover-sets}
+\]
+
+\begin{lemma}\label{lem:cover}
+The pair $\{A,B\}$ is an interior cover of $X$, and $L$ has the discrete
+subspace closure.
+\end{lemma}
+
+\begin{proof}
+A point lies in $i(S)$ exactly when its smallest neighbourhood is contained in
+$S$.  Table~\ref{tab:neighbourhoods} gives
+\[
+ i(A)=\{11\},\qquad i(B)=\{00,10,01\},
+\]
+so their union is $X$.  Intersecting the smallest neighbourhoods of $10$ and
+$01$ with $L$ gives the corresponding singleton.  Hence $L$ is discrete.
+\end{proof}
+
+\section{The source relative homology}
+
+Define the coordinate 1-cubes
+\[
+ e_x(t)=(t,0),\qquad e_y(t)=(0,t).
+\tag{4.1}
+\]
+They are the only nondegenerate singular 1-cubes in $B$: continuity of a map
+$q:J_+\to B$ requires $q(1)\in c_B(\{q(0)\})$, and the only strict
+possibilities are $00\to10$ and $00\to01$.  Since $L$ is discrete, it has no
+nondegenerate singular 1-cubes.  Consequently,
+\[
+ C_1(B,L)=\mathbb Z e_x\oplus\mathbb Z e_y,
+ \qquad C_0(B,L)=\mathbb Z[00],
+\]
+and
+\[
+ \partial e_x=-[00]=\partial e_y.
+\tag{4.2}\label{eq:source-boundary}
+\]
+Thus $\ker\partial_1$ is generated by
+\[
+ \eta=e_x-e_y.
+\tag{4.3}
+\]
+
+\begin{lemma}\label{lem:source}
+$H_1(B,L)\cong\mathbb Z$, generated by $[\eta]$.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ h(00)=0,\qquad h(10)=1,\qquad h(01)=-1.
+\]
+For a singular 1-cube $q$ in $B$, define
+\[
+ \lambda(q)=h(q(1))-h(q(0)).
+\tag{4.4}
+\]
+Degenerate cubes have value zero, and $C_1(L)=0$, so $\lambda$ is a
+well-defined homomorphism on relative 1-chains.  Around the four faces of any
+singular 2-cube, the endpoint differences telescope.  Equivalently,
+$\lambda$ is the absolute coboundary of the vertex function $h$.  Therefore
+$\lambda(\partial\tau)=0$ for every relative 2-chain $\tau$.
+
+On the proposed generator,
+\[
+ \lambda(\eta)=\bigl(h(10)-h(00)\bigr)
+                 -\bigl(h(01)-h(00)\bigr)=2.
+\]
+Every relative 1-cycle is $m\eta$ for some $m\in\mathbb Z$.  If $m\eta$ were
+a boundary, applying $\lambda$ would give $2m=0$, and hence $m=0$.  Thus
+there are no nonzero 2-boundaries in the one-dimensional cycle group, and the
+claimed isomorphism follows.
+\end{proof}
+
+For an immediately inspectable finite certificate, order the relative
+one-basis as $(e_x,e_y)$ and the relative zero-basis as $([00])$.  Direct
+enumeration of the four normalized relative two-cubes gives
+\[
+ d_1=\begin{bmatrix}-1&-1\end{bmatrix},\qquad
+d_2^{(B,L)}=0_{2\times4}.
+\tag{4.5}\label{eq:source-matrices}
+\]
+Writing $q[a,b,c,d]$ for the values of a square at the ordered domain
+vertices $(00,01,10,11)$, the four source columns correspond, in order, to
+\[
+\begin{aligned}
+&q[00,00,00,01],\ q[00,00,00,10],\\
+&q[00,01,01,01],\ q[00,10,10,10],
+\end{aligned}
+\]
+and every column is $(0,0)^T$.
+The cocycle argument above explains why the zero matrix occurs; the matrix is
+the compact executable certificate.
+
+\section{The target relative homology and failure of excision}
+
+Modulo $A$, the only nondegenerate singular 1-cubes of $X$ are again $e_x$ and
+$e_y$.  Hence $C_1(X,A)$, $C_0(X,A)$, and $\partial_1$ are the same groups and
+map displayed in \eqref{eq:source-boundary}.  Their cycle group is again $\mathbb Z\eta$.
+
+Let
+\[
+ s:J_+\boxprod J_+\longrightarrow X
+\]
+be the identity singular 2-cube.  It is continuous and nondegenerate.  Its
+faces are
+\[
+ A_1s=e_y,\quad B_1s=(10\to11),\quad
+ A_2s=e_x,\quad B_2s=(01\to11).
+\]
+The two upper faces $B_1s$ and $B_2s$ in this display have image in $A$.  Using
+\eqref{eq:cubical-boundary}, in the relative complex $C_*(X,A)$ we obtain
+\[
+ \partial s=-A_1s+B_1s+A_2s-B_2s
+ \equiv e_x-e_y=\eta.
+\tag{5.1}\label{eq:identity-boundary}
+\]
+
+\begin{theorem}\label{thm:main}
+With integral coefficients, for $X,A,B,L$ in \eqref{eq:cover-sets},
+\[
+ H^{(J_+,\boxprod)}_1(B,L)\cong\mathbb Z,
+ \qquad H^{(J_+,\boxprod)}_1(X,A)=0,
+\]
+and the inclusion $(B,L)\hookrightarrow(X,A)$ induces the zero homomorphism
+$\mathbb Z\to0$.  In particular, interior-cover excision fails for
+$(J_+,\boxprod)$ cubical singular homology of closure spaces.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:source} computes the source.  In the target, every 1-cycle is a
+multiple of $\eta$, and \eqref{eq:identity-boundary} makes $\eta$ a boundary.  Thus the target
+group is zero.  The induced map is not injective, so it cannot be the
+isomorphism required by excision.
+\end{proof}
+
+In the same ordered one-basis, the eight normalized relative target
+two-cubes have boundary columns equal to zero or
+$\pm(1,-1)^T$, and the identity square supplies a primitive non-zero column.
+The ordered target two-basis is
+\[
+\begin{aligned}
+&q[00,00,00,01],\ q[00,00,00,10],\ q[00,01,01,01],\ q[00,01,01,11],\\
+&q[00,01,10,11],\ q[00,10,01,11],\ q[00,10,10,10],\ q[00,10,10,11],
+\end{aligned}
+\]
+with columns
+$(0,0)^T,(0,0)^T,(0,0)^T,(0,0)^T,(1,-1)^T,(-1,1)^T,(0,0)^T,(0,0)^T$.
+Thus
+\[
+ \operatorname{im}d_2^{(X,A)}=\mathbb Z(1,-1)^T=\ker d_1.
+\tag{5.2}\label{eq:target-matrix}
+\]
+
+\section{Exact computational replay}
+
+The package contains two implementations requiring no third-party Python or
+JavaScript packages.  The Python program
+constructs finite closure spaces from singleton closures, derives the
+inductive product from canonical neighbourhoods, enumerates all continuous
+cubes through dimension two, quotients degenerate and subspace cubes, and
+checks the two relative boundary calculations.  A separately written
+JavaScript implementation uses string-labelled closure relations and repeats
+the construction and enumeration as a producer-side concordance check.  It is
+not classified as an independent reimplementation.
+
+\begin{table}[ht]
+\centering
+\caption{Producer-side exact enumeration.}
+\label{tab:census}
+\begin{tabular}{lrrr}
+\toprule
+Space & continuous 0-cubes & continuous 1-cubes & continuous 2-cubes\\
+\midrule
+$L$ & 2 & 2 & 2\\
+$B$ & 3 & 5 & 11\\
+$A$ & 3 & 5 & 11\\
+$X$ & 4 & 8 & 24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The normalized relative basis sizes in dimensions $0,1,2$ are $(1,2,4)$ for
+$(B,L)$ and $(1,2,8)$ for $(X,A)$.  Both implementations obtain these counts,
+$\lambda(\eta)=2$, and $\partial s=\eta$ in the target relative complex.
+Only these dimensions are needed: by definition
+$H_1=\ker(d_1)/\operatorname{im}(d_2)$, so no chain group above dimension two
+enters the calculation.  Both implementations and the unit suite reject a
+damaged cover, the wrong 1-chain $e_x+e_y$, the
+categorical product in place of the inductive product, reversal of the directed
+interval edges, omission of degeneracy normalization, and an unsigned face
+convention.  These checks are corroborative finite evidence; the
+universal mathematical claim rests on the written proof.
+
+\section{Source correspondence, novelty, and limitations}
+
+The live AIMPL record asks, without selecting among the six theories, whether
+the excision axiom holds for cubical homology of closure spaces with respect to
+interior covers \cite{AIMPL}.  Bubenik and Mili\'cevi\'c prove the categorical
+product cases and explicitly leave the inductive-product small-chain question
+open \cite{BM21}.  Their Example~5.9 supplies the same four-point square with a
+four-set cover but proves only that the identity cube is not cover-small.  The
+present two-set coarsening tests the actual relative excision map.
+
+\begin{table}[ht]
+\centering
+\caption{Nearby excision and cubical theories.}
+\label{tab:related}
+\small
+\begin{tabularx}{\textwidth}{@{}p{23mm}p{28mm}p{22mm}X@{}}
+\toprule
+Source & Chain domain & Product/class & Relation to this result\\
+\midrule
+Bubenik--Mili\'cevi\'c 2021 \cite{BM21} & $J$-simplices and $(J,\otimes)$-cubes & Three intervals; categorical and inductive products & Proves categorical excision, leaves the inductive cases open, and supplies the four-set precursor coarsened here.\\
+Mili\'cevi\'c 2025 \cite{Milicevic25} & Ordinary topological simplices & General closure spaces & Proves excision for a different singular simplicial theory; there is no contradiction.\\
+Jamil--Staecker--Ali \cite{JamilDigital} & Digital cubes and graph maps & $c_1$-digital images & Adjacent symmetric digital theory, not the asymmetric directed $J_+$ closure used here.\\
+Bubenik 2025 \cite{Bubenik25} & Relative cell attachments & Closure spaces & Nearby structural work on relative constructions, not a cubical excision theorem.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A claim-level search located no public source containing the same two-set
+counterexample or the relative cocycle proof.  However, Samira Sahar Jamil's
+current institutional page lists \emph{Generalized excision in closure spaces}
+as work in preparation \cite{JamilPage}.  Unavailable work cannot establish
+either collision or priority.  The package therefore records novelty as
+unresolved and makes no historical-priority claim.
+
+The scope restrictions are substantive:
+\begin{itemize}
+\item the counterexample uses the directed interval $J_+$ and the inductive
+product $\boxprod$;
+\item it does not decide the $J_1$ or ordinary interval $I$ inductive theories;
+\item it uses a directed closure space and does not prove failure within the
+subcategory of symmetric graph closures;
+\item it does not contradict the categorical-product excision theorem; and
+\item internal replay and AI-organised review are not independent mathematical
+reproduction or peer review.
+\end{itemize}
+
+\paragraph{Data and code availability.}
+The LaTeX source and its released PDF are the canonical scholarly text;
+\texttt{paper.md} is the aligned accessible rendering.  The candidate package
+also includes exact Python and JavaScript verifiers, mutation tests, stable
+and volatile replay-receipt specifications, a claim index, provenance, and a
+two-layer file manifest.  No external dataset is required to check the finite
+witness.
+
+\paragraph{Ethics declaration.}
+No human participants, animals, personal data, or sensitive datasets were
+used.
+
+\paragraph{Author contributions.}
+The standing scholarly creator is Anonymous.  Automated systems assisted with
+source discovery, proof reconstruction, computation, drafting, and internal
+adversarial checks under the Evidence Press workflow.
+
+\paragraph{Conflict of interest.}
+No conflict of interest is declared.
+
+\paragraph{Funding.}
+No external funding is declared.
+
+\paragraph{AI-use disclosure.}
+OpenAI Codex was used to reconstruct and test the proof, write the exact
+verifiers, search the literature, and draft the package.  These producer-side
+activities do not constitute independent validation, formal verification, or
+peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{AIMPL}
+American Institute of Mathematics,
+\emph{Cubical homology},
+AIM Problem Lists, Discrete and combinatorial homotopy theory, Problem 4.2,
+\url{http://aimpl.org/combhomotop/4/},
+problem revision \texttt{8-844c34070b08de2efa6d4678b5765d21},
+accessed 30 August 2026.
+
+\bibitem{BM21}
+P.~Bubenik and N.~Mili\'cevi\'c,
+\emph{Eilenberg--Steenrod homology and cohomology theories for \v{C}ech's
+closure spaces},
+arXiv:2112.13421v1 (2021),
+\href{https://doi.org/10.48550/arXiv.2112.13421}{doi:10.48550/arXiv.2112.13421}.
+
+\bibitem{BM24}
+P.~Bubenik and N.~Mili\'cevi\'c,
+Homotopy, homology, and persistent homology using closure spaces,
+\emph{Journal of Applied and Computational Topology} \textbf{8} (2024),
+579--641,
+\href{https://doi.org/10.1007/s41468-024-00183-8}{doi:10.1007/s41468-024-00183-8}.
+
+\bibitem{Milicevic25}
+N.~Mili\'cevi\'c,
+Singular homology of roots of unity,
+\emph{Topology and its Applications} \textbf{366} (2025), article 109291,
+\href{https://doi.org/10.1016/j.topol.2025.109291}{doi:10.1016/j.topol.2025.109291}.
+
+\bibitem{JamilDigital}
+S.~S.~Jamil, P.~C.~Staecker, and D.~Ali,
+\emph{Computability of digital cubical singular homology of
+$c_1$-digital images},
+arXiv:2205.07457v3,
+\href{https://doi.org/10.48550/arXiv.2205.07457}{doi:10.48550/arXiv.2205.07457}.
+
+\bibitem{Bubenik25}
+P.~Bubenik,
+Relative cell complexes in closure spaces,
+\emph{Canadian Mathematical Bulletin} \textbf{68} (2025), 1338--1346,
+\href{https://doi.org/10.4153/S0008439525100738}{doi:10.4153/S0008439525100738}.
+
+\bibitem{JamilPage}
+University of Notre Dame Department of Mathematics,
+\emph{Samira Sahar Jamil}, faculty profile,
+\url{https://math.nd.edu/people/faculty/samira-sahar-jamil/},
+accessed 30 August 2026.
+
+\end{thebibliography}
+
+\end{document}

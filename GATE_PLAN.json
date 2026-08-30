@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "name": "four-point-inductive-cubical-excision-v0.2.0-candidate-release",
+  "commands": [
+    {
+      "id": "frozen-package-before-replay",
+      "argv": ["python3", "verify_package.py", "--release-ready"]
+    },
+    {
+      "id": "complete-non-mutating-replay",
+      "argv": ["bash", "run_all.sh"],
+      "env": {"EP_REQUIRE_CLEAN_TREE": "1"}
+    },
+    {
+      "id": "frozen-package-after-replay",
+      "argv": ["python3", "verify_package.py", "--release-ready"]
+    },
+    {
+      "id": "tracked-tree-unchanged",
+      "argv": ["git", "diff", "--exit-code", "--", "."]
+    }
+  ]
+}

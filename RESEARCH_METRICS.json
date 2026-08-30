@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "recordScope": "immutable predecessor prepare-only research attempt; successor assurance-through-publication metrics are recorded separately in the Evidence Press work ledger",
+  "predecessorVersion": "v0.1.0-prepare-only local object",
+  "attemptId": "ep-attempt:four-point-inductive-cubical-excision:2026-08-30",
+  "registeredAt": "2026-08-30T06:18:52Z",
+  "status": "completed",
+  "objective": "Prove and exactly certify a four-point counterexample to the interior-cover excision axiom for directed inductive-product cubical homology of Čech closure spaces.",
+  "claimCeiling": "A counterexample for the J_+ interval with the inductive product on a directed four-point closure space. No claim for the categorical product, the J_1 or I intervals, symmetric graph closures, historical priority, external review, formal verification, or public release.",
+  "forecast": {
+    "procedureClass": "unsolvedmath-exact-finite-topology-counterexample-prepare-only",
+    "activeAgentMinutes": 120,
+    "plausibleLowMinutes": 90,
+    "plausibleHighMinutes": 150,
+    "unattendedWaitMinutes": 10,
+    "positiveSignalProbability": 0.85,
+    "targetClosureProbability": 0.7,
+    "basis": "Evidence Press prepare-only prior plus two recent exact finite counterexample workflows in the same workspace.",
+    "fermiDecomposition": [
+      {"unit": "source and convention reconstruction", "minutes": 20},
+      {"unit": "written proof and exact chain-complex verifier", "minutes": 35},
+      {"unit": "semantic mutation controls", "minutes": 15},
+      {"unit": "claim-level novelty and citation audit", "minutes": 20},
+      {"unit": "manuscript, PDF, package gates and review", "minutes": 30}
+    ],
+    "reforecastTriggers": [
+      "The source definition of the inductive product or interval differs from the reconstructed convention.",
+      "Exact enumeration makes the proposed relative class a boundary.",
+      "A public source contains the same two-set four-point counterexample.",
+      "A review finds that only the small-chain route fails while the excision map remains untested."
+    ],
+    "stopRule": "Stop or narrow the claim if source correspondence fails, the relative homology certificate fails, or prior art collides with the theorem statement."
+  },
+  "outcome": {
+    "completedAt": "2026-08-30T06:46:47Z",
+    "elapsedWallMinutesSinceRegistration": 27.92,
+    "activeAgentMinutes": 27,
+    "unattendedWaitMinutes": 0,
+    "blockedMinutes": 0,
+    "forecastErrorMinutes": -93,
+    "forecastRatio": 0.23,
+    "varianceReason": "The finite chain computation closed directly and the dependency-free replay and six-page note were materially smaller than the prepare-only class prior.",
+    "decision": "PASS_WITH_NOTES_PREPARE_ONLY",
+    "proofResult": {
+      "sourceRelativeHomology": "H_1(B,L) = Z",
+      "targetRelativeHomology": "H_1(X,A) = 0",
+      "inducedMap": "zero map Z -> 0",
+      "branchAnswered": "J_+ with inductive product"
+    },
+    "assurance": {
+      "writtenProof": "complete",
+      "pythonReplay": "pass",
+      "javascriptReplay": "pass",
+      "unitAndSemanticTests": 7,
+      "pythonNegativeControls": 4,
+      "relative2BasisBoundarySquaredChecks": 12,
+      "externalPeerReview": false,
+      "formalVerification": false,
+      "historicalPriority": "unresolved"
+    },
+    "researchActivity": {
+      "primaryOrAuthoritativeSourcesChecked": 5,
+      "recordedNoveltyQueries": 12,
+      "manuscriptPages": 6,
+      "requiredCorePackageFiles": 45,
+      "subagentsUsedForThisCandidate": 0,
+      "producerOrganisedReviewRoles": 5,
+      "substantiveReviewRounds": 1
+    }
+  },
+  "runtimeTelemetry": {
+    "deduplicatedTokens": null,
+    "uncachedInputTokens": null,
+    "meter": "unavailable at registration",
+    "missingReason": "No fork-aware task-local token counter is exposed in this runtime; tokens are therefore recorded as null, not estimated or reported as zero.",
+    "finalReplayCompute": {
+      "command": "/usr/bin/time -lp bash run_all.sh",
+      "wallSeconds": 0.47,
+      "userCpuSeconds": 0.32,
+      "systemCpuSeconds": 0.09,
+      "peakResidentBytes": null,
+      "peakResidentMissingReason": "The operating-system meter could not query kern.clockrate in the restricted runtime and did not emit a memory peak."
+    },
+    "fastGateCompute": {
+      "commands": 6,
+      "wallSeconds": 0.549,
+      "receipt": "FAST_GATE_RECEIPT.json"
+    },
+    "hardwareClass": "local Apple-silicon CPU; no GPU",
+    "paidCompute": false,
+    "networkResearchCompute": "not exposed by runtime"
+  }
+}

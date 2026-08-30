@@ -1,0 +1,19 @@
+{
+  "title": "A four-point failure of (J_+, boxdot)-cubical excision",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Anonymous unrefereed candidate: an exact integral counterexample to interior-cover excision for normalized J_+ inductive-product cubical homology of Čech closure spaces, with non-mutating cross-environment replay and explicit assurance limits.",
+  "creators": [{"name": "Anonymous"}],
+  "license": "other-open",
+  "access_right": "open",
+  "keywords": ["closure spaces", "cubical homology", "excision", "counterexample"],
+  "version": "0.2.0-candidate",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ipitchford/four-point-inductive-cubical-excision",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Mixed open licensing: manuscript, metadata and documentation are CC0-1.0; original code is MIT. Novelty and historical priority remain unresolved; producer replay and internal review are not independent validation or peer review."
+}

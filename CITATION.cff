@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Cite the immutable DOI-bearing candidate version."
+title: "A four-point failure of (J_+, boxdot)-cubical excision"
+type: article
+version: 0.2.0-candidate
+date-released: 2026-08-30
+doi: 10.5281/zenodo.22171896
+repository-code: "https://github.com/ipitchford/four-point-inductive-cubical-excision"
+url: "https://zenodo.org/records/22171896"
+authors:
+  - name: "Anonymous"
+license: CC0-1.0
+abstract: >-
+  A four-point interior cover for which normalized J_+ inductive-product
+  cubical homology with integral coefficients sends a nonzero relative
+  one-cycle to zero.
+keywords:
+  - closure spaces
+  - cubical homology
+  - excision
+  - counterexample

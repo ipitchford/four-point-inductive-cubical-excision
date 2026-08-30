@@ -1,0 +1,29 @@
+target_id: four-point-inductive-cubical-excision
+status: frozen_candidate_claim
+problem_source: "AIM Problem List, Discrete and combinatorial homotopy theory, Problem 4.2"
+claim: >-
+  For cubical homology of Čech closure spaces built from the directed interval
+  J_+ and the inductive product, the interior-cover excision axiom fails. A
+  witness is X = J_+ boxdot J_+, A = {10,01,11}, and B = {00,10,01}; the
+  inclusion H_1(B,A intersection B) -> H_1(X,A) is not injective.
+objects:
+  - four-point directed closure space
+  - inductive product cubical singular chain complex
+  - two-set interior cover
+  - relative first homology
+exact_witness:
+  cycle: "eta = e_x - e_y"
+  nonboundary_certificate: "integer cochain lambda with lambda(eta)=2 and lambda(boundaries)=0"
+  killed_by: "boundary of the identity two-cube modulo A"
+exclusions:
+  - categorical-product cubical homology
+  - J_1 inductive-product cubical homology
+  - I inductive-product cubical homology
+  - symmetric graph-closure counterexamples
+  - historical priority or novelty assertion
+falsifiers:
+  - "A and B are not an interior cover under the source definitions"
+  - "eta is zero or a boundary in H_1(B,A intersection B)"
+  - "the identity square is degenerate or not continuous"
+  - "its relative boundary is not eta"
+  - "the same construction is already public in prior work"

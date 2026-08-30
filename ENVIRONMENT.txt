@@ -1,0 +1,12 @@
+Recorded environment (2026-08-30)
+Platform: macOS 26.6.2, arm64
+Python: CPython 3.14.6
+Node.js: v25.2.1
+TeX: pdfTeX 3.141592653-2.6-1.40.29, TeX Live 2026
+latexmk: 4.88
+Third-party Python or JavaScript packages for mathematical replay: none
+Generated result, runtime and TeX outputs: disposable build directory only
+PDF cross-environment contract: semantic compilation; byte identity is not claimed
+Linux CI configuration: Ubuntu 24.04; Python 3.11/3.13; Node.js 20/22; execution pending at freeze
+GPU use: none
+Paid compute: none

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "searchedAt": "2026-08-30",
+  "scope": "bounded public web, scholarly-index, repository, and exact-phrase search",
+  "queries": [
+    "\"10,01,11\" cubical excision closure space",
+    "\"00,10,01\" \"cubical homology\"",
+    "\"J_+\" \"inductive product\" excision",
+    "\"Generalized excision in closure spaces\"",
+    "site:arxiv.org closure spaces cubical homology excision",
+    "site:github.com closure space cubical excision",
+    "site:zenodo.org closure spaces excision cubical",
+    "site:osf.io closure spaces cubical homology",
+    "\"H_1(B,L)\" closure space",
+    "\"four-point\" \"cubical excision\"",
+    "\"interior cover\" \"inductive product\" homology",
+    "\"small chains\" \"closure spaces\" excision"
+  ],
+  "exactCollisionFound": false,
+  "closestPublicSources": [
+    "https://arxiv.org/abs/2112.13421",
+    "https://doi.org/10.1007/s41468-024-00183-8",
+    "https://math.nd.edu/people/faculty/samira-sahar-jamil/"
+  ],
+  "decision": "NOVELTY_UNRESOLVED_LOW_CONFIDENCE",
+  "limitation": "An in-preparation manuscript may contain overlapping results; absence from indexed public search is not priority evidence."
+}
