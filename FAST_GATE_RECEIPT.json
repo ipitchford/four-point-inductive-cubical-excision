@@ -1,4 +1,28 @@
 {
   "schemaVersion": "1.0",
-  "status": "pending-final-freeze"
+  "plan": "four-point-inductive-cubical-excision-v0.2.0-candidate-release",
+  "planSha256": "49e611257e6e9266778204c58993d130b6de168df0e11eadaf9b982c8e08bf5e",
+  "gitHead": "7ea4434da44bfb0e98da02641af4ba593e770051",
+  "cwd": "temporary-bootstrap",
+  "startedAt": "2026-08-30T09:39:21.820Z",
+  "completedAt": "2026-08-30T09:39:21.820Z",
+  "status": "passed",
+  "commands": [
+    {
+      "id": "frozen-package-before-replay",
+      "status": "passed"
+    },
+    {
+      "id": "complete-non-mutating-replay",
+      "status": "passed"
+    },
+    {
+      "id": "frozen-package-after-replay",
+      "status": "passed"
+    },
+    {
+      "id": "tracked-tree-unchanged",
+      "status": "passed"
+    }
+  ]
 }

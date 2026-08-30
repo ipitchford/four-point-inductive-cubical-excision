@@ -1,14 +1,14 @@
 {
   "assuranceBoundary": "producer-side deterministic release gate; not independent reproduction or peer review",
-  "completedAt": "2026-08-30T09:07:38.321Z",
+  "completedAt": "2026-08-30T09:39:21.820Z",
   "gatePlan": "four-point-inductive-cubical-excision-v0.2.0-candidate-release",
-  "gatePlanSha256": "89e792f79979f9361f17c0bb01c95c99406a20cbd378ac6cc70e0a67d81c4b07",
-  "gateReceiptSha256": "74378cb2e986e03b5759bf638d28092b05e8c972f1d27594b59121036be10cb5",
-  "gitHeadAtGate": "39eeb217c9d49662127736ef9d437453d8de261f",
+  "gatePlanSha256": "49e611257e6e9266778204c58993d130b6de168df0e11eadaf9b982c8e08bf5e",
+  "gateReceiptSha256": "4c9d6e2017f4c2f212b1cba4b031bbad498500aa7ea0020c2db8a7a3373c7611",
+  "gitHeadAtGate": "7ea4434da44bfb0e98da02641af4ba593e770051",
   "manifestEntries": 53,
-  "manifestSha256": "4928df327426d229ad0c8a0013f5bba230901553a21a90d8d9c4df21cfc21167",
+  "manifestSha256": "b472d3267f7e313cf14073c6de3d72faa05c428e498a513d88bba411b3772175",
   "releaseObjectId": "ep-research:four-point-inductive-cubical-excision:v0.2.0-candidate",
-  "requiredFileCount": 55,
+  "requiredFileCount": 56,
   "schemaVersion": "1.0",
   "status": "PASS"
 }
