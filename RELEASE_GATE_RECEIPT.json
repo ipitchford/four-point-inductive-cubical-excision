@@ -1,10 +1,10 @@
 {
   "assuranceBoundary": "producer-side deterministic release gate; not independent reproduction or peer review",
-  "completedAt": "2026-08-30T09:39:21.820Z",
+  "completedAt": "2026-08-30T09:39:53.254Z",
   "gatePlan": "four-point-inductive-cubical-excision-v0.2.0-candidate-release",
   "gatePlanSha256": "49e611257e6e9266778204c58993d130b6de168df0e11eadaf9b982c8e08bf5e",
-  "gateReceiptSha256": "4c9d6e2017f4c2f212b1cba4b031bbad498500aa7ea0020c2db8a7a3373c7611",
-  "gitHeadAtGate": "7ea4434da44bfb0e98da02641af4ba593e770051",
+  "gateReceiptSha256": "e6acd8290984778539f67e645069a10b3779fb823457ab8481eb4a048088161d",
+  "gitHeadAtGate": "76d41f7f0e8c06878b8203091fc2e88f5c597633",
   "manifestEntries": 53,
   "manifestSha256": "b472d3267f7e313cf14073c6de3d72faa05c428e498a513d88bba411b3772175",
   "releaseObjectId": "ep-research:four-point-inductive-cubical-excision:v0.2.0-candidate",
