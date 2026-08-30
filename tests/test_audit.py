@@ -57,6 +57,17 @@ class AuditContractTests(unittest.TestCase):
         self.assertIn("PYTHONDONTWRITEBYTECODE=1", script)
         self.assertIn("source-before.sha256", script)
 
+    def test_standalone_package_checks_disable_bytecode(self) -> None:
+        plan = json.loads((ROOT / "GATE_PLAN.json").read_text())
+        package_checks = [
+            command["argv"]
+            for command in plan["commands"]
+            if "verify_package.py" in command["argv"]
+        ]
+        self.assertEqual(len(package_checks), 2)
+        for argv in package_checks:
+            self.assertEqual(argv[:3], ["python3", "-B", "verify_package.py"])
+
 
 if __name__ == "__main__":
     unittest.main()

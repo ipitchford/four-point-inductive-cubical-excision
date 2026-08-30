@@ -26,8 +26,16 @@ priority remain unresolved rather than waived.
 
 ## Decision
 
-`PASS_WITH_NOTES`, subject only to deterministic preflight and one bounded
-confirmation against the final frozen archive. This supports an anonymous,
+`PASS_WITH_NOTES`. A single bounded confirmation against the first final
+archive, SHA-256
+`7aa960524e2fd62e4abaf328fe439ff45b1da395e1410bdb0772cc094644e15e`,
+found no P0 mathematical issue and one P1 release-tooling defect: the two
+standalone package checks in `GATE_PLAN.json` could write Python bytecode
+before the strict inventory check when the caller had not supplied an ambient
+environment variable. Both commands now invoke `python3 -B`, and an audit test
+enforces that contract. Deterministic replay and resealing close this tooling
+finding; the scientific bytes, theorem and editorial decision are unchanged,
+and the one-confirmation ceiling is not reopened. This supports an anonymous,
 unrefereed candidate release at the stated assurance ceiling; it is not formal
 verification, independent reproduction, specialist endorsement, or journal
 peer review.

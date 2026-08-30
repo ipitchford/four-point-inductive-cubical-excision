@@ -7,13 +7,16 @@
 - An environment-neutral canonical result receipt and exact enumeration of
   continuous normalized cubes through dimension two in Python and in a
   separately implemented, producer-side JavaScript concordance check.
-- Fourteen Python unit and audit tests, with six corresponding semantic
+- Fifteen Python unit and audit tests, with six corresponding semantic
   controls in both mathematical encodings: damaged cover, wrong cycle, product
   convention, interval direction, degeneracy normalization, and face signs.
 - Exhaustive `d^2=0` checks on all four source and eight target relative
   degree-two basis elements, and an explicit matrix certificate.
 - A non-mutating one-command replay whose generated results, runtime metadata,
   and rebuilt PDF are written outside the frozen source tree.
+- A declared terminal gate whose standalone Python package checks explicitly
+  suppress bytecode with `python3 -B`, so strict source-inventory checks do not
+  depend on the caller's ambient environment.
 - A two-layer manifest plus two hash-checked gate sidecars, complete pre/post
   source-tree inventories, canonical LaTeX/PDF scholarly text, and a bounded
   documented literature search.

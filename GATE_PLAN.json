@@ -4,7 +4,7 @@
   "commands": [
     {
       "id": "frozen-package-before-replay",
-      "argv": ["python3", "verify_package.py", "--release-ready"]
+      "argv": ["python3", "-B", "verify_package.py", "--release-ready"]
     },
     {
       "id": "complete-non-mutating-replay",
@@ -13,7 +13,7 @@
     },
     {
       "id": "frozen-package-after-replay",
-      "argv": ["python3", "verify_package.py", "--release-ready"]
+      "argv": ["python3", "-B", "verify_package.py", "--release-ready"]
     },
     {
       "id": "tracked-tree-unchanged",

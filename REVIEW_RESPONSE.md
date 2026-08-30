@@ -7,7 +7,7 @@ in the public payload because no redistribution licence was established.
 
 | Finding | Action in v0.2.0-candidate | Claim changed? |
 |---|---|:---:|
-| One-command replay rewrote manifest-covered receipt and PDF | Stable mathematical results now exclude runtime metadata; generated files go outside the source tree; bytecode is disabled; complete pre/post path-and-hash inventories and the manifest are checked | No |
+| One-command replay rewrote manifest-covered receipt and PDF | Stable mathematical results now exclude runtime metadata; generated files go outside the source tree; bytecode is disabled both inside the replay and explicitly by standalone `python3 -B` gate commands; complete pre/post path-and-hash inventories and the manifest are checked | No |
 | Cross-environment PDF bytes were treated as reproducible | The contract requires semantic compilation and explicitly makes no cross-path or cross-environment byte-identity claim | No |
 | Required-file counts and receipts disagreed | `release_contract.py` defines one final file set; a first-layer manifest, bundled fast-gate receipt, and terminal receipt bind the counts, plan, commit, release object and hashes; hostile audit checks enforce the relation | No |
 | Unavailable tokens appeared as both null and zero | The obsolete prepare-only publication state is excluded from the successor tree; predecessor research metrics retain null with field-specific missingness, while the prospectively measured successor uses the runtime goal counter in the public work ledger | No |
