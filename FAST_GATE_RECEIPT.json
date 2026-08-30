@@ -1,28 +1,71 @@
 {
-  "schemaVersion": "1.0",
-  "plan": "four-point-inductive-cubical-excision-v0.2.0-candidate-release",
-  "planSha256": "7c809d1dbd7a37fd072c312b57dbd8de26bd3eeef50c46f7163def1884cd1817",
-  "gitHead": "977ba5a97fe1fa4ed92f134d9d5ffa1d8032336f",
-  "cwd": "temporary-bootstrap-after-11-command-replay",
-  "startedAt": "2026-08-30T09:53:35.076Z",
-  "completedAt": "2026-08-30T09:53:36.126Z",
-  "status": "passed",
   "commands": [
     {
+      "argv": [
+        "python3",
+        "-B",
+        "verify_package.py",
+        "--release-ready"
+      ],
+      "completedAt": "2026-08-30T09:54:14.027Z",
+      "exitCode": 0,
       "id": "frozen-package-before-replay",
+      "outputSha256": "e93c0411d1b96f0b1d4576659103480e090cd00b018350b2feebe7148a4bf6d1",
+      "outputTail": "PASS_PACKAGE required=56 manifested=53 release_object=ep-research:four-point-inductive-cubical-excision:v0.2.0-candidate manifest_sha256=0e36c95fdac29dd3a66b2399f153c3b830f1342a7265ef7ceaf13e3316d91e01 pdf_sha256=f7a194081014e7e5a85c75b0ed2ceaa4a4a994d024aedad44abfbd2df9a62bd2\n",
+      "startedAt": "2026-08-30T09:54:13.918Z",
       "status": "passed"
     },
     {
+      "argv": [
+        "bash",
+        "run_all.sh"
+      ],
+      "completedAt": "2026-08-30T09:54:16.293Z",
+      "exitCode": 0,
       "id": "complete-non-mutating-replay",
+      "outputSha256": "737defda43eb4bc84d0a4f30be7cd4c3062f3d67d8cb9a68d8c869fc4d00e1bc",
+      "outputTail": "lmsy10.pfb></Users/admin/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></Users/admin/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></Users/admin/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></Users/admin/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></Users/admin/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>\nOutput written on /private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.pdf (7 pages, 329896 bytes).\nTranscript written on /private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.log.\nLatexmk: Getting log file '/private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.log'\nLatexmk: Examining '/private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.fls'\nLatexmk: Examining '/private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.log'\nLatexmk: Log file says output to '/private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.pdf'\nLatexmk: All targets (/private/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/tex/paper.pdf) are up-to-date\n\nPASS_PDF_BUILD output=/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T/four-point-cubical-replay.nMBa9k/generated/four-point-inductive-cubical-excision-paper.pdf\nPASS_GENERATED_OUTPUTS pdf_mode=semantic-compile generated_pdf_sha256=8170001cbe0dfdb5951b7cdce16cfd1bd5bce3ae0d71992eff32518695ca4b3b\nPASS_PACKAGE required=56 manifested=53 release_object=ep-research:four-point-inductive-cubical-excision:v0.2.0-candidate manifest_sha256=0e36c95fdac29dd3a66b2399f153c3b830f1342a7265ef7ceaf13e3316d91e01 pdf_sha256=f7a194081014e7e5a85c75b0ed2ceaa4a4a994d024aedad44abfbd2df9a62bd2\nPASS_ALL build_dir=/var/folders/zw/csz72k695vl0vzqj_fpgn8kr0000gn/T//four-point-cubical-replay.nMBa9k frozen_tree=unchanged\ntest_claim_registry_is_bound_to_same_object (test_audit.AuditContractTests.test_claim_registry_is_bound_to_same_object) ... ok\ntest_matrix_certificate_is_primitive (test_audit.AuditContractTests.test_matrix_certificate_is_primitive) ... ok\ntest_run_all_writes_only_to_build_directory (test_audit.AuditContractTests.test_run_all_writes_only_to_build_directory) ... ok\ntest_stable_receipt_has_no_runtime_metadata (test_audit.AuditContractTests.test_stable_receipt_has_no_runtime_metadata) ... ok\ntest_standalone_package_checks_disable_bytecode (test_audit.AuditContractTests.test_standalone_package_checks_disable_bytecode) ... ok\ntest_two_layer_file_sets_are_disjoint_as_declared (test_audit.AuditContractTests.test_two_layer_file_sets_are_disjoint_as_declared) ... ok\ntest_categorical_product_mutation_is_rejected (test_mutations.CounterexampleTests.test_categorical_product_mutation_is_rejected) ... ok\ntest_damaged_cover_is_rejected (test_mutations.CounterexampleTests.test_damaged_cover_is_rejected) ... ok\ntest_degeneracy_normalization_mutation_is_rejected (test_mutations.CounterexampleTests.test_degeneracy_normalization_mutation_is_rejected) ... ok\ntest_full_receipt_passes (test_mutations.CounterexampleTests.test_full_receipt_passes) ... ok\ntest_identity_square_fills_eta (test_mutations.CounterexampleTests.test_identity_square_fills_eta) ... ok\ntest_relative_boundary_squares_to_zero (test_mutations.CounterexampleTests.test_relative_boundary_squares_to_zero) ... ok\ntest_reversed_interval_mutation_is_rejected (test_mutations.CounterexampleTests.test_reversed_interval_mutation_is_rejected) ... ok\ntest_unsigned_face_mutation_is_rejected (test_mutations.CounterexampleTests.test_unsigned_face_mutation_is_rejected) ... ok\ntest_wrong_cycle_is_not_a_cycle (test_mutations.CounterexampleTests.test_wrong_cycle_is_not_a_cycle) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.010s\n\nOK\n",
+      "startedAt": "2026-08-30T09:54:14.028Z",
       "status": "passed"
     },
     {
+      "argv": [
+        "python3",
+        "-B",
+        "verify_package.py",
+        "--release-ready"
+      ],
+      "completedAt": "2026-08-30T09:54:16.366Z",
+      "exitCode": 0,
       "id": "frozen-package-after-replay",
+      "outputSha256": "e93c0411d1b96f0b1d4576659103480e090cd00b018350b2feebe7148a4bf6d1",
+      "outputTail": "PASS_PACKAGE required=56 manifested=53 release_object=ep-research:four-point-inductive-cubical-excision:v0.2.0-candidate manifest_sha256=0e36c95fdac29dd3a66b2399f153c3b830f1342a7265ef7ceaf13e3316d91e01 pdf_sha256=f7a194081014e7e5a85c75b0ed2ceaa4a4a994d024aedad44abfbd2df9a62bd2\n",
+      "startedAt": "2026-08-30T09:54:16.293Z",
       "status": "passed"
     },
     {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "."
+      ],
+      "completedAt": "2026-08-30T09:54:16.374Z",
+      "exitCode": 0,
       "id": "tracked-tree-unchanged",
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputTail": "",
+      "startedAt": "2026-08-30T09:54:16.367Z",
       "status": "passed"
     }
-  ]
+  ],
+  "completedAt": "2026-08-30T09:54:16.374Z",
+  "cwd": "/Users/admin/Documents/Codex/2026-08-29/look-o-2/work/four-point-cubical-excision-publication/public-repo",
+  "gitHead": "8d39529c98ecdaae14799ffbba5cfa4e1327cb34",
+  "plan": "four-point-inductive-cubical-excision-v0.2.0-candidate-release",
+  "planSha256": "7c809d1dbd7a37fd072c312b57dbd8de26bd3eeef50c46f7163def1884cd1817",
+  "schemaVersion": "1.0",
+  "startedAt": "2026-08-30T09:54:13.917Z",
+  "status": "passed"
 }
